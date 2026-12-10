@@ -60,9 +60,9 @@ try:
 except Exception:
     _vorion_open_app = None
 
-# ── Sabitler ve V.O.R.I.O.N Obsidian & Gold Renk Paleti ─────────────────────
-SYSTEM_NAME  = "VORION"
-SUBTITLE     = "Sohbet & Yoldaş Asistan"
+# ── Sabitler ve V.E.R.A (Vorion Robotics) Obsidian & Gold Renk Paleti ────────
+SYSTEM_NAME  = "V.E.R.A"
+SUBTITLE     = "Vorion Yoldaş Asistan"
 ASSETS_DIR   = CHAT_DIR / "assets"
 CONFIG_FILE  = CHAT_DIR / "chat_ui_config.json"
 LOGO_PNG     = ASSETS_DIR / "vorion_chat_logo.png"
@@ -279,20 +279,20 @@ class VorionChatUI:
         self._active_tab: str = "Ana Sayfa"
         self._current_pose: str = "idle"
         self._manual_pose_until: float = 0.0
-        self._bubble_text: str = "Merhaba! Ben VORION.\nSenin için buradayım, biraz sohbet edelim mi?"
+        self._bubble_text: str = "Merhaba! Ben V.E.R.A.\nSenin için buradayım, biraz sohbet edelim mi?"
         self._wave_phase: float = 0.0
         self._wave_amp: float = 0.25
         self._anim_tick: int = 0
         self._particles: list[dict[str, float]] = []
 
         self._chat_history: list[tuple[str, str]] = [
-            ("Sen", "Selam Vorion!"),
-            ("Vorion", "Selam! Seni gördüğüme sevindim, bugün günün nasıl geçiyor?"),
+            ("Sen", "Selam Vera!"),
+            ("Vera", "Selam! Seni gördüğüme sevindim, bugün günün nasıl geçiyor?"),
         ]
 
         # Tkinter pencere — yüksek DPI keskinliği + görev çubuğu görünürlüğü
         self.root = tk.Tk()
-        self.root.title("VORION Sohbet — AI Companion")
+        self.root.title("V.E.R.A — Vorion AI Companion")
         self.root.configure(bg=C_BG)
 
         # Windows görev çubuğu ikonu
@@ -887,7 +887,7 @@ class VorionChatUI:
     def _build_chat_card(self) -> None:
         x1, y1, x2, y2 = self.box_chat
         self.canvas.create_text(
-            x1 + 14, y1 + 18, anchor="w", text="VORION SOHBET",
+            x1 + 14, y1 + 18, anchor="w", text="V.E.R.A SOHBET",
             fill=C_GOLD_BRT, font=("Segoe UI Semibold", 9),
         )
         b_clr = self.canvas.create_text(x2 - 20, y1 + 18, text="↺", fill=C_SUBTEXT, font=("Segoe UI", 10))
@@ -965,7 +965,7 @@ class VorionChatUI:
         elif sender == "ERR":
             self._chat_text.insert("end", f"⚠ {msg}\n\n", "err_lbl")
         else:
-            self._chat_text.insert("end", "Vorion: ", "bot_lbl")
+            self._chat_text.insert("end", "Vera: ", "bot_lbl")
             self._chat_text.insert("end", f"{msg}\n\n", "body")
         self._chat_text.see("end")
         self._chat_text.configure(state="disabled")
@@ -1352,11 +1352,12 @@ class VorionChatUI:
             self.canvas.delete("fx_particle")
 
     def _fill_about_tab(self, parent: tk.Frame) -> None:
-        tk.Label(parent, text="VORION Sohbet — Obsidian & Gold Companion", bg="#101219", fg=C_GOLD_BRT, font=("Segoe UI Semibold", 13)).pack(anchor="w", pady=(6, 8))
+        tk.Label(parent, text="V.E.R.A — Vorion Robotics AI Companion", bg="#101219", fg=C_GOLD_BRT, font=("Segoe UI Semibold", 13)).pack(anchor="w", pady=(6, 8))
         info = (
-            "VORION'un sohbet, muhabbet ve günlük eşlik için tasarlanmış ayrı sürümüdür.\n\n"
-            "• Ana V.O.R.I.O.N (BASLAT.bat): Karmaşık görevler, görsel oluşturma ve teknik araçlar.\n"
-            "• VORION Sohbet (BASLAT_SOHBET.bat): Samimi sohbet, kadın sesi (Aoede) ve canlı anime animasyonları.\n"
+            "V.E.R.A, V.O.R.I.O.N ekosisteminin sohbet, muhabbet ve günlük eşlik\n"
+            "odaklı kadın sesli masaüstü yoldaş asistanıdır.\n\n"
+            "• Ana V.O.R.I.O.N (Vori): Karmaşık görevler, görsel oluşturma ve teknik araçlar.\n"
+            "• V.E.R.A: Samimi sohbet, kadın ses profilleri (Aoede/Kore/Leda) ve canlı anime HUD.\n"
             "• Duruma göre otomatik değişen 3 karakter ifadesi (Selamlama, Konuşma, Düşünme)."
         )
         tk.Label(parent, text=info, bg="#101219", fg=C_TEXT, justify="left", font=("Segoe UI", 10)).pack(anchor="w")

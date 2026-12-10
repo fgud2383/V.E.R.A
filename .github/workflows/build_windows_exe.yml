@@ -1,0 +1,59 @@
+name: Build V.E.R.A Windows Setup
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies & PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build VERA.exe with PyInstaller
+        run: |
+          python -m PyInstaller --noconfirm --clean vera.spec
+
+      - name: Compile Windows Setup with Inno Setup
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc installer\vera_installer.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Item installer\Output\VERA-1.0-Windows-Setup.exe | Select-Object Name, Length
+
+      - name: Upload VERA-1.0-Windows-Setup.exe Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VERA-1.0-Windows-Setup
+          path: installer/Output/VERA-1.0-Windows-Setup.exe
+
+      - name: Publish Windows Setup & SHA256SUMS.txt on v1.0 Demo Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if (-not (gh release view v1.0 2>$null)) {
+            gh release create v1.0 --prerelease --title 'V.E.R.A v1.0 "Aurelia" (Demo)' --notes-file .github/release_notes.md
+          }
+          gh release upload v1.0 installer/Output/VERA-1.0-Windows-Setup.exe --clobber
+          $h = (Get-FileHash installer\Output\VERA-1.0-Windows-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  VERA-1.0-Windows-Setup.exe" | Set-Content -Path SHA256SUMS.txt -Encoding ascii
+          gh release upload v1.0 SHA256SUMS.txt --clobber
+          gh release edit v1.0 --prerelease --title 'V.E.R.A v1.0 "Aurelia" (Demo)' --notes-file .github/release_notes.md
