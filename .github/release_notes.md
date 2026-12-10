@@ -1,10 +1,11 @@
-## V.E.R.A v1.0 "Aurelia" (Demo / Önizleme)
+## V.E.R.A v2.0 Beta "Aurelia" (Demo / Önizleme)
 
-Tamamen bağımsız çalışan kişisel yapay zekâ masaüstü asistanı **V.E.R.A**!
+Tamamen bağımsız, sürekli canlı animasyonlu ve günlük kullanım odaklı kişisel yapay zekâ masaüstü asistanı **V.E.R.A v2.0 Beta**!
 
-### Yenilikler
-- **%100 Bağımsız Çalışma:** Kendi Gemini Live ses/sohbet motoru (`vera_engine.py`) ve kendi API anahtarı ayarları (`Ayarlar → Gemini API Anahtarı`).
-- **Gerçek Zamanlı Ses + Anlık Ses Önizleme:** Ses profilini (`Aoede`, `Kore`, `Leda`, `Zephyr`) seçtiğinde anında **"Merhaba! Ben Vera, sesimi nasıl buldun?"** diyerek sesini dinletir.
-- **Tam Ekran Modu:** Sağ üst `⛶` butonu veya `F11` ile tam ekran / pencere geçişi.
-- **Akıcı Animasyonlar & Yeni Logo:** Yumuşak 5 kareli crossfade ifade geçişleri, dönen çift altın hologram halkası, gerçek sese duyarlı 14-bar ekolayzır ve yeni minimalist altın V.E.R.A logosu.
-- **Masaüstü Uygulamaları:** Discord, Spotify, YouTube ve Netflix doğrudan bilgisayar uygulamalarından açılır.
+### Öne Çıkan Yenilikler
+- **Yeni V.E.R.A Tasvirleri (2 Görünüm × 4 Poz):** Artık göğsünde **V.E.R.A** yazan **Siber Takım** ve **Gündelik Hoodie** görünümleri + sürekli nefes alma, hafif sallanma, konuşurken sese duyarlı hareket ve yumuşak crossfade geçişleri.
+- **Sade & Temiz Sohbet + Durum Rozeti:** Teknik bağlantı logları sohbetten kaldırıldı; başlıkta tıklanabilir `🟢 Canlı · Kore ▾` **Hızlı Ses Seçici** ve 2.5 sn'lik **Toast** bildirimleri eklendi. Çift metin kutusu tek ana çubuğa indirildi.
+- **Renk Kodlu Durum Ekolayzırı:** Dinlerken altın, konuşurken camgöbeği, düşünürken mor, sessizdeyken gri.
+- **Barge-in & Bas-Konuş (Push-to-Talk):** Konuşmayı bölme desteği + sol altta tek tıkla `Sürekli` / `Bas-Konuş` geçişi.
+- **Sağ Üst Çoklu Widget:** `Hava Durumu ↔ Medya/Spotify Kontrolü ↔ Pomodoro Odak Sayacı` arasında tek tıkla geçiş.
+- **Günlük Verimlilik Araçları:** **Gemini Live Vision** (`👁️ Ekranımı İncele`), **Pano Asistanı** (`📋`), **Kişilik Modları** (`Samimi / Profesyonel / Teknik Mentor`), **Derin Çalışma Sohbeti** (kod vurgulama + dosya/görsel yükleme + arama), **%85+ Kırmızı Sistem Uyarısı** ve **Çevrimdışı Temel Komutlar**.
