@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-V.E.R.A — PyInstaller Spec (Windows)
+V.E.R.A — Bağımsız PyInstaller Spec (Windows)
 """
 
 from pathlib import Path
@@ -14,7 +14,15 @@ a = Analysis(
     datas=[
         ('assets', 'assets'),
     ],
-    hiddenimports=['PIL._tkinter_finder', 'psutil', 'requests'],
+    hiddenimports=[
+        'PIL._tkinter_finder',
+        'psutil',
+        'requests',
+        'pyaudio',
+        'google.genai',
+        'google.genai.types',
+        'websockets',
+    ],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
