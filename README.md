@@ -5,13 +5,13 @@
 # V.E.R.A *(Demo / Önizleme)*
 ### Kişisel Yapay Zekâ Masaüstü Asistanı
 
-[![Demo Sürüm](https://img.shields.io/badge/Durum-DEMO%20%2F%20%C3%96nizleme-EF4444?style=for-the-badge)](https://github.com/fgud2383/VORION-Sohbet/releases)
-[![Windows](https://img.shields.io/badge/Windows-Setup.exe-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/fgud2383/VORION-Sohbet/releases)
-[![Canlı Ses](https://img.shields.io/badge/Ses-Gemini%20Live%20(Aoede)-F5A623?style=for-the-badge)](https://github.com/fgud2383/VORION-Sohbet/releases)
+[![Demo Sürüm](https://img.shields.io/badge/Durum-DEMO%20%2F%20%C3%96nizleme-EF4444?style=for-the-badge)](https://github.com/fgud2383/V.E.R.A/releases)
+[![Windows](https://img.shields.io/badge/Windows-Setup.exe-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/fgud2383/V.E.R.A/releases)
+[![Canlı Ses](https://img.shields.io/badge/Ses-Gemini%20Live%20(Aoede)-F5A623?style=for-the-badge)](https://github.com/fgud2383/V.E.R.A/releases)
 
 **Bağımsız Gerçek Zamanlı Sesli & Yazılı AI Sohbet · Obsidian & Altın Glassmorphism HUD · Tam Ekran Modu (`F11`) · Akıcı Crossfade & Hologram Animasyonları · Anlık Ses Profili Önizleme · Doğrudan Masaüstü Uygulama Başlatıcı**
 
-[📥 İndir (Demo Releases)](https://github.com/fgud2383/VORION-Sohbet/releases) · [✨ Özellikler](#-öne-çıkan-özellikler) · [🔑 Ücretsiz Gemini API Anahtarı](#-başlangıçta-ücretsiz-gemini-api-anahtarı-nasıl-alınır) · [📸 Arayüz Galerisi](#-arayüz-galerisi) · [📦 Kurulum](#-kurulum-demo-sürümler)
+[📥 İndir (Demo Releases)](https://github.com/fgud2383/V.E.R.A/releases) · [✨ Özellikler](#-öne-çıkan-özellikler) · [🔑 Ücretsiz Gemini API Anahtarı](#-başlangıçta-ücretsiz-gemini-api-anahtarı-nasıl-alınır) · [📸 Arayüz Galerisi](#-arayüz-galerisi) · [📦 Kurulum](#-kurulum-demo-sürümler)
 
 </div>
 
@@ -57,13 +57,13 @@ V.E.R.A tamamen kendi bağımsız API anahtarını kullanır (`%LOCALAPPDATA%\VE
 ## 📦 Kurulum (Demo Sürümler)
 
 ### Hazır Paket (Önerilen — Python Gerektirmez)
-[GitHub Releases](https://github.com/fgud2383/VORION-Sohbet/releases) sayfasından kurulum paketini indirip tek tıkla kurabilirsin:
-- **Windows:** `VERA-1.0-Windows-Setup.exe`
+[GitHub Releases](https://github.com/fgud2383/V.E.R.A/releases) sayfasından kurulum paketini indirip tek tıkla kurabilirsin:
+- **Windows:** `VERA-2.0-Windows-Setup.exe`
 
 ### Geliştiriciler İçin Kaynak Koddan Çalıştırma (Opsiyonel)
 ```powershell
-git clone https://github.com/fgud2383/VORION-Sohbet.git
-cd VORION-Sohbet
+git clone https://github.com/fgud2383/V.E.R.A.git
+cd V.E.R.A
 pip install -r requirements.txt
 python run_vorion_chat.py
 ```

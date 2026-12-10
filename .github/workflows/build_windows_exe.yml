@@ -37,23 +37,23 @@ jobs:
           }
           & $iscc installer\vera_installer.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Item installer\Output\VERA-1.0-Windows-Setup.exe | Select-Object Name, Length
+          Get-Item installer\Output\VERA-2.0-Windows-Setup.exe | Select-Object Name, Length
 
-      - name: Upload VERA-1.0-Windows-Setup.exe Artifact
+      - name: Upload VERA-2.0-Windows-Setup.exe Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VERA-1.0-Windows-Setup
-          path: installer/Output/VERA-1.0-Windows-Setup.exe
+          name: VERA-2.0-Windows-Setup
+          path: installer/Output/VERA-2.0-Windows-Setup.exe
 
-      - name: Publish Windows Setup & SHA256SUMS.txt on v1.0 Demo Release
+      - name: Publish Windows Setup & SHA256SUMS.txt on v2.0 Beta Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if (-not (gh release view v1.0 2>$null)) {
-            gh release create v1.0 --prerelease --title 'V.E.R.A v1.0 "Aurelia" (Demo)' --notes-file .github/release_notes.md
+          if (-not (gh release view v2.0 2>$null)) {
+            gh release create v2.0 --prerelease --title 'V.E.R.A v2.0 Beta "Aurelia"' --notes-file .github/release_notes.md
           }
-          gh release upload v1.0 installer/Output/VERA-1.0-Windows-Setup.exe --clobber
-          $h = (Get-FileHash installer\Output\VERA-1.0-Windows-Setup.exe -Algorithm SHA256).Hash.ToLower()
-          "$h  VERA-1.0-Windows-Setup.exe" | Set-Content -Path SHA256SUMS.txt -Encoding ascii
-          gh release upload v1.0 SHA256SUMS.txt --clobber
-          gh release edit v1.0 --prerelease --title 'V.E.R.A v1.0 "Aurelia" (Demo)' --notes-file .github/release_notes.md
+          gh release upload v2.0 installer/Output/VERA-2.0-Windows-Setup.exe --clobber
+          $h = (Get-FileHash installer\Output\VERA-2.0-Windows-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  VERA-2.0-Windows-Setup.exe" | Set-Content -Path SHA256SUMS.txt -Encoding ascii
+          gh release upload v2.0 SHA256SUMS.txt --clobber
+          gh release edit v2.0 --prerelease --title 'V.E.R.A v2.0 Beta "Aurelia"' --notes-file .github/release_notes.md

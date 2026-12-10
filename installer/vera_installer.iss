@@ -2,9 +2,9 @@
 ; Çıktı: installer\Output\VERA-1.0-Windows-Setup.exe
 
 #define MyAppName "V.E.R.A"
-#define MyAppVersion "1.0"
+#define MyAppVersion "2.0"
 #define MyAppPublisher "Vorion Robotics"
-#define MyAppURL "https://github.com/fgud2383/VORION-Sohbet"
+#define MyAppURL "https://github.com/fgud2383/V.E.R.A"
 #define MyAppExeName "VERA.exe"
 
 [Setup]
