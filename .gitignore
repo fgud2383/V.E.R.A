@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+chat_ui_config.json
+vorion_path.txt
